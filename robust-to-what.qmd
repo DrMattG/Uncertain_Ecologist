@@ -1,0 +1,91 @@
+---
+title: "Robust to what?"
+toc: true
+number-sections: true
+code-fold: true
+toc-depth: 5
+reading-time: true
+execute:
+  warning: false
+  message: false
+filters: []
+lang: en-GB
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("risk-of-bias-example.R")
+```
+
+A review of wetland restoration might set out to establish whether restoration increases breeding bird abundance. The available evidence could consist of a handful of studies comparing restored and unrestored wetlands. Some report only counts made after restoration, leaving open the possibility that the sites differed in abundance beforehand. In another study, birds may be harder to detect at restored sites because the vegetation is denser.
+
+These features matter when we interpret the results. They also create a practical problem for the review. Excluding the studies with the most serious limitations could leave little evidence, or remove the only studies of the wetlands or restoration methods relevant to the question. Including them means the synthesis has to account for the possibility that some of the differences in bird counts arise from how the studies were designed or conducted.
+
+## How can critical appraisal help us make sense of that evidence?
+
+### From reading a paper to judging its risk of bias
+
+Consider a study that reports more birds at restored wetlands than at unrestored wetlands. How were the sites selected for restoration? Did they differ in bird abundance or habitat quality before restoration began? Were the surveys equally likely to detect birds at both sets of sites? These are questions an ecologist might ask when reading a single paper. In a systematic review, critical appraisal makes this process explicit and records the evidence behind each judgement.
+
+In this post, I am concerned with **risk of bias**. Could something about the design, conduct or analysis of a study systematically distort the estimate of the effect we want to understand? For example, if sites with higher bird abundance were more likely to be selected for restoration, a comparison made afterwards could attribute a pre-existing difference to restoration.
+
+An appraisal tool groups related questions into **domains**. Each domain covers a particular way in which the result could be biased. The table gives three examples for a review of wetland restoration.
+
+| Domain | What might the reviewer check? |
+|---|---|
+| Confounding | How were sites selected for restoration? Did they differ in bird abundance or habitat quality beforehand? Did the analysis account for those differences? |
+| Outcome measurement | How were the birds counted? Could vegetation, observer effort or survey timing make birds easier to detect at one set of sites? |
+| Missing data | Were any planned surveys missed? Were surveys more likely to be missed at sites with unusually high or low bird abundance? |
+
+The reviewer uses the answers to make and justify a judgement for each domain. In the same study, outcome measurement might be at low risk of bias because differences in detectability were accounted for, while confounding might be at high risk of bias because the analysis ignored pre-existing differences between restored and comparison sites. The [Collaboration for Environmental Evidence guidelines](https://collaborationenvironmentalevidence.github.io/CEE_guidelines/Chapter_7.html) discuss how to choose an appraisal tool that fits the review question.
+
+### How does the weakest link become the overall judgement?
+
+A **weakest-link rule** uses the most serious domain judgement to determine the overall risk-of-bias rating. If confounding is rated high and every other domain is rated low, the overall rating is high. The reasoning is straightforward. Even a meticulous survey cannot establish how much of a difference was caused by restoration if the sites already differed before restoration began.
+
+This logic is familiar in healthcare evidence synthesis. In [Cochrane’s RoB 2 tool](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08) for randomised trials, a single high-risk domain can give a result an overall high-risk rating. Concerns across several domains can also warrant a high-risk rating if, taken together, they substantially lower confidence in the result. In environmental evidence synthesis, [Frampton et al.](https://doi.org/10.1186/s13750-022-00264-0) recommend explaining how individual domain judgements contribute to any overall rating. The example below uses the simplest version of the rule, where the most serious domain judgement sets the overall rating.
+
+The judgement applies to the result being used in the review. A single paper might report bird abundance based on point counts and breeding success based on monitored nests. A concern about whether observers could hear birds through dense vegetation could affect the abundance estimate while having little bearing on the estimate of breeding success.
+
+### Two studies walk into a forest plot
+
+Consider four fictional studies in the wetland restoration review. All four report the difference in recorded birds per site between restored and unrestored wetlands. The review aims to estimate the effect of restoration on actual bird abundance.
+
+| Study | Difference in recorded birds per site | What the appraisal found |
+|---|---:|---|
+| A | +30 | Restored sites supported more birds before restoration. The analysis ignored this baseline difference. |
+| B | −10 | Birds were harder to detect in the denser vegetation at restored sites. The analysis assumed comparable detectability. |
+| C | +10 | Lower risk of bias for this result. |
+| D | +10 | Lower risk of bias for this result. |
+
+Under the weakest-link rule, the results from studies A and B both receive an overall high-risk rating. The judgement for A is driven by confounding. The judgement for B is driven by outcome measurement.
+
+For simplicity, I have given the four estimates equal weight. The mean difference is **+10 birds per site**. In this example, there are enough estimates to illustrate what happens when the two high-risk results are excluded together. The mean is still **+10**. If A alone is excluded, the mean falls to **+3.3**. If B alone is excluded, it rises to **+16.7**.
+
+```{r}
+#| label: fig-sensitivity
+#| fig-cap: "Mean estimates under four inclusion rules for the fictional, equally weighted studies. The dashed line marks the mean with all four studies included."
+#| fig-alt: "All four studies and exclusion of both A and B each yield plus 10. Excluding A alone yields plus 3.3. Excluding B alone yields plus 16.7 birds per site."
+#| fig-width: 8
+#| fig-height: 3.7
+plot_sensitivity()
+```
+
+### What did the sensitivity analysis test?
+
+The mean is unchanged because the two excluded estimates have the same average as the two remaining estimates. That would also happen if the differences among studies reflected genuine variation in the effects of restoration. Excluding each estimate in turn shows how much it influences the mean. How much of either estimate is due to bias remains unresolved.
+
+The critical appraisal gives us a basis for interpreting the estimates. In Study A, the baseline imbalance could exaggerate the apparent benefit of restoration. In Study B, poorer detectability could conceal a benefit. Both results carry the same overall rating, but the appraisal identifies plausible biases in opposite directions. The fact that the mean stays the same gives us little information about either of them.
+
+It also matters which studies remain. Suppose A and B were the only studies of rewetted peatlands and C and D were studies of restored floodplains. After excluding A and B, the mean would still be **+10**, but the estimate would now be based entirely on floodplain studies. For a review intended to inform peatland restoration, that change in the evidence base matters even when the number stays the same.
+
+### What can we learn from the studies we have?
+
+For Study A, I would look for an estimate that credibly accounts for differences in pre-restoration abundance. For Study B, I would look for an estimate that accounts for imperfect detection, or for information about the surveys that would help me judge the likely effect of differences in detection. Where there is enough information to justify a plausible range of bias, a sensitivity analysis could examine how large that bias would have to be to change the review’s conclusion.
+
+Often the information needed for those analyses will be limited. If A and B were the only studies of the wetlands relevant to the review, I would still want to report what they found and explain how each result might be misleading. For example:
+
+> The estimate from Study A may overstate the effect of restoration because restored sites already supported more birds before the intervention. The estimate from Study B may understate the effect because birds were harder to detect at restored sites. These studies therefore provide limited grounds for judging how much restoration changed actual abundance.
+
+The weakest-link rule flags results that warrant closer scrutiny. In an ecological review, where those results may come from the only studies that address the question directly, much of the value of critical appraisal comes from carrying the reasons for the judgements into the synthesis.

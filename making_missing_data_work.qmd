@@ -45,11 +45,11 @@ By throwing away potentially useful data (only including those rows without a NA
 
 There are three broad categories of missing data, *"Missing completely at random*" (MCAR), "*Missing at random*" (MAR - a very confusing name!), "*Missing not at random*" (MNAR).
 
--   MCAR - missingness is not related to any measured or unmeasured variables
+- MCAR - missingness is not related to any measured or unmeasured variables
 
--   MAR - missingness is not random but related to other variables **and** can be accounted for by another complete variable
+- MAR - missingness is not random but related to other variables **and** can be accounted for by another complete variable
 
--   MNAR - missingness is related to the missing data itself (there is a systematic reason why the data are missing within a particular variable)
+- MNAR - missingness is related to the missing data itself (there is a systematic reason why the data are missing within a particular variable)
 
 Imagine that we are measuring rainfall at weather stations across Norway every year. If we randomly subsample the locations that we will measure in one particular year we will have data that is MCAR (@tbl-MCAR). If the first three weather stations are on top of mountains and the weather conditions were too harsh for us to take a measurement we will have data that is MAR (missingness is related to the station number @tbl-MAR). Finally, if our rainfall measuring tool has a systematic error so that the largest amounts of rainfall are not measured we would have data that is MNAR (@tbl-MNAR).
 
@@ -62,7 +62,7 @@ Imagine that we are measuring rainfall at weather stations across Norway every y
 | 4              | 250      |
 | 5              | 55       |
 
-: Complete data {#tbl-complete}
+: Complete data
 
 | station number | rainfall |
 |----------------|----------|
@@ -72,7 +72,7 @@ Imagine that we are measuring rainfall at weather stations across Norway every y
 | 4              | 250      |
 | 5              | 55       |
 
-: MCAR {#tbl-MCAR}
+: MCAR
 
 | station number | rainfall |
 |----------------|----------|
@@ -82,7 +82,7 @@ Imagine that we are measuring rainfall at weather stations across Norway every y
 | 4              | 250      |
 | 5              | 55       |
 
-: MAR {#tbl-MAR}
+: MAR
 
 | station number | rainfall |
 |----------------|----------|
@@ -92,7 +92,7 @@ Imagine that we are measuring rainfall at weather stations across Norway every y
 | 4              |          |
 | 5              | 55       |
 
-: MNAR {#tbl-MNAR}
+: MNAR
 
 Missing data patterns
 :::

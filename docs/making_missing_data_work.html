@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Making missing data work for us</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-404917c8353ff5a3432db9f0d9b9e56b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-cc44305599db78686c3c4272e86d80d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -130,10 +135,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
-      </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -228,6 +229,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./PRISMA_not_the_method.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">PRISMA is not the method you are looking for</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./funnel_plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Funnel plots lie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robust-to-what.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Robust to what?</span></a>
   </div>
 </li>
       </ul>
@@ -387,7 +400,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>MAR - missingness is not random but related to other variables <strong>and</strong> can be accounted for by another complete variable</p></li>
 <li><p>MNAR - missingness is related to the missing data itself (there is a systematic reason why the data are missing within a particular variable)</p></li>
 </ul>
-<p>Imagine that we are measuring rainfall at weather stations across Norway every year. If we randomly subsample the locations that we will measure in one particular year we will have data that is MCAR (<a href="#tbl-MCAR" class="quarto-xref">Table&nbsp;1 (b)</a>). If the first three weather stations are on top of mountains and the weather conditions were too harsh for us to take a measurement we will have data that is MAR (missingness is related to the station number <a href="#tbl-MAR" class="quarto-xref">Table&nbsp;1 (c)</a>). Finally, if our rainfall measuring tool has a systematic error so that the largest amounts of rainfall are not measured we would have data that is MNAR (<a href="#tbl-MNAR" class="quarto-xref">Table&nbsp;1 (d)</a>).</p>
+<p>Imagine that we are measuring rainfall at weather stations across Norway every year. If we randomly subsample the locations that we will measure in one particular year we will have data that is MCAR (<strong>?@tbl-MCAR</strong>). If the first three weather stations are on top of mountains and the weather conditions were too harsh for us to take a measurement we will have data that is MAR (missingness is related to the station number <strong>?@tbl-MAR</strong>). Finally, if our rainfall measuring tool has a systematic error so that the largest amounts of rainfall are not measured we would have data that is MNAR (<strong>?@tbl-MNAR</strong>).</p>
 <div id="tbl-panel" class="quarto-layout-panel anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -395,14 +408,9 @@ Table&nbsp;1: Missing data patterns
 </figcaption>
 <div aria-describedby="tbl-panel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-panel" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-complete" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-complete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Complete data
-</figcaption>
-<div aria-describedby="tbl-complete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <table class="caption-top table">
+<caption>Complete data</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">station number</th>
@@ -433,17 +441,9 @@ Table&nbsp;1: Missing data patterns
 </tbody>
 </table>
 </div>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-panel" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-MCAR" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-MCAR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) MCAR
-</figcaption>
-<div aria-describedby="tbl-MCAR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <table class="caption-top table">
+<caption>MCAR</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">station number</th>
@@ -474,19 +474,11 @@ Table&nbsp;1: Missing data patterns
 </tbody>
 </table>
 </div>
-</figure>
-</div>
-</div>
 </div>
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-panel" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-MAR" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-MAR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(c) MAR
-</figcaption>
-<div aria-describedby="tbl-MAR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <table class="caption-top table">
+<caption>MAR</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">station number</th>
@@ -517,17 +509,9 @@ Table&nbsp;1: Missing data patterns
 </tbody>
 </table>
 </div>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-panel" style="flex-basis: 50.0%;justify-content: center;">
-<div id="tbl-MNAR" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-subfloat-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-MNAR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(d) MNAR
-</figcaption>
-<div aria-describedby="tbl-MNAR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <table class="caption-top table">
+<caption>MNAR</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">station number</th>
@@ -557,9 +541,6 @@ Table&nbsp;1: Missing data patterns
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 </div>
 </div>
 </div>
@@ -661,20 +642,20 @@ Table&nbsp;1: Missing data patterns
                                        Petal.Width                   
                               (1)                      (2)           
 ---------------------------------------------------------------------
-Sepal.Length               -0.207***                -0.192***        
-                            (0.048)                  (0.054)         
-Sepal.Width                 0.223***                 0.214***        
-                            (0.049)                  (0.057)         
-Petal.Length                0.524***                 0.522***        
-                            (0.024)                  (0.028)         
-Constant                     -0.240                   -0.283         
-                            (0.178)                  (0.214)         
+Sepal.Length               -0.207***                 -0.136*         
+                            (0.048)                  (0.059)         
+Sepal.Width                 0.223***                 0.173**         
+                            (0.049)                  (0.059)         
+Petal.Length                0.524***                 0.487***        
+                            (0.024)                  (0.030)         
+Constant                     -0.240                   -0.388         
+                            (0.178)                  (0.221)         
 ---------------------------------------------------------------------
 Observations                  150                      105           
-R2                           0.938                    0.942          
-Adjusted R2                  0.937                    0.940          
-Residual Std. Error     0.192 (df = 146)         0.189 (df = 101)    
-F Statistic         734.389*** (df = 3; 146) 545.492*** (df = 3; 101)
+R2                           0.938                    0.930          
+Adjusted R2                  0.937                    0.928          
+Residual Std. Error     0.192 (df = 146)         0.199 (df = 101)    
+F Statistic         734.389*** (df = 3; 146) 445.126*** (df = 3; 101)
 =====================================================================
 Note:                                   *p&lt;0.05; **p&lt;0.01; ***p&lt;0.001</code></pre>
 </div>
@@ -716,7 +697,7 @@ Variances:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>miss_model2 <span class="ot">&lt;-</span> <span class="fu">sem</span>(<span class="st">'Petal.Width ~ Sepal.Length + Sepal.Width + Petal.Length'</span>, <span class="at">data=</span>iris_MCAR, <span class="at">missing=</span><span class="st">"ML"</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(miss_model2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>lavaan 0.6-21 ended normally after 17 iterations
+<pre><code>lavaan 0.6-21 ended normally after 19 iterations
 
   Estimator                                         ML
   Optimization method                           NLMINB
@@ -739,17 +720,17 @@ Parameter Estimates:
 Regressions:
                    Estimate  Std.Err  z-value  P(&gt;|z|)
   Petal.Width ~                                       
-    Sepal.Length     -0.192    0.053   -3.628    0.000
-    Sepal.Width       0.214    0.056    3.814    0.000
-    Petal.Length      0.522    0.028   18.930    0.000
+    Sepal.Length     -0.136    0.058   -2.363    0.018
+    Sepal.Width       0.173    0.058    3.015    0.003
+    Petal.Length      0.487    0.030   16.468    0.000
 
 Intercepts:
                    Estimate  Std.Err  z-value  P(&gt;|z|)
-   .Petal.Width      -0.283    0.210   -1.352    0.177
+   .Petal.Width      -0.388    0.216   -1.794    0.073
 
 Variances:
                    Estimate  Std.Err  z-value  P(&gt;|z|)
-   .Petal.Width       0.034    0.005    7.246    0.000</code></pre>
+   .Petal.Width       0.038    0.005    7.246    0.000</code></pre>
 </div>
 </div>
 <p>Adding the argument ‘missing = “ML”’ to the sem() function estimates a likelihood function for each row based on the variables that are present so that all the available data are used. You can see that the lm() uses only 105 observations whereas the sem() uses all 150 observations.</p>

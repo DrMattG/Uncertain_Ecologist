@@ -36,7 +36,9 @@ website:
               - href: PRISMA_not_the_method.qmd
                 text: PRISMA is not the method you are looking for
               - href: funnel_plots.qmd
-                text: Funnel plots lie!
+                text: Funnel plots lie
+              - href: robust-to-what.qmd
+                text: Robust to what?
 
           - section: "Data & tools"
             contents:

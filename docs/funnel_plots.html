@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>When Funnel Plots Lie: Why Ecological Meta-Analyses Break Visual Diagnostics</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-404917c8353ff5a3432db9f0d9b9e56b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-cc44305599db78686c3c4272e86d80d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -117,7 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">When Funnel Plots Lie: Why Ecological Meta-Analyses Break Visual Diagnostics</li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Posts</li><li class="breadcrumb-item"><a href="./Ecology_SR.html">Evidence synthesis</a></li><li class="breadcrumb-item"><a href="./funnel_plots.html">Funnel plots lie</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -130,10 +135,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
-      </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -230,6 +231,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">PRISMA is not the method you are looking for</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./funnel_plots.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Funnel plots lie</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robust-to-what.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Robust to what?</span></a>
+  </div>
+</li>
       </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
@@ -315,14 +328,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#the-problem-with-visual-interpretation" id="toc-the-problem-with-visual-interpretation" class="nav-link" data-scroll-target="#the-problem-with-visual-interpretation">The problem with visual interpretation</a></li>
   <li><a href="#what-should-we-do-instead" id="toc-what-should-we-do-instead" class="nav-link" data-scroll-target="#what-should-we-do-instead">What should we do instead?</a></li>
   <li><a href="#take-home-message" id="toc-take-home-message" class="nav-link" data-scroll-target="#take-home-message">Take-home message</a></li>
-  <li><a href="#a-better-way-to-explore-small-study-effects-in-ecology" id="toc-a-better-way-to-explore-small-study-effects-in-ecology" class="nav-link" data-scroll-target="#a-better-way-to-explore-small-study-effects-in-ecology">A better way to explore small-study effects in ecology</a></li>
+  <li><a href="#a-better-way-to-explore-small-study-effects-in-ecology" id="toc-a-better-way-to-explore-small-study-effects-in-ecology" class="nav-link" data-scroll-target="#a-better-way-to-explore-small-study-effects-in-ecology">A better way to explore small-study effects in ecology?</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Posts</li><li class="breadcrumb-item"><a href="./Ecology_SR.html">Evidence synthesis</a></li><li class="breadcrumb-item"><a href="./funnel_plots.html">Funnel plots lie</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">When Funnel Plots Lie: Why Ecological Meta-Analyses Break Visual Diagnostics</h1>
 </div>
@@ -463,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Even without any publication bias, the funnel now shows clear structure: clustering, banding, and apparent asymmetry.</p>
+<p>The funnel no longer looks like a funnel. Instead of a smooth cloud, the points fall into structured clusters and bands (i.e.&nbsp;groups of effect sizes from the same study appearing close together, and horizontal stripes where multiple effects share the same standard error), despite the absence of any publication bias.</p>
 <p>This arises purely from <strong>non-independence</strong>.</p>
 </section>
 <section id="scenario-4-shared-controls-and-correlated-outcomes" class="level2">
@@ -487,7 +500,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The funnel now develops <strong>bands and arcs</strong>, which are often misinterpreted as evidence of bias but are in fact artefacts of shared variance structure.</p>
+<p>The funnel now develops <strong>bands and arcs</strong> (i.e.&nbsp;curved patterns of points that follow the funnel boundaries, often arising when groups of effect sizes share similar precision but differ systematically in their underlying effects), which are often misinterpreted as evidence of bias but are in fact artefacts of shared variance structure.</p>
 </section>
 <section id="scenario-5-precision-confounded-with-ecology-no-bias" class="level2">
 <h2 class="anchored" data-anchor-id="scenario-5-precision-confounded-with-ecology-no-bias">Scenario 5: Precision confounded with ecology (no bias)</h2>
@@ -512,7 +525,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>This produces clear asymmetry — but there is no publication bias. The pattern arises because <strong>small and large studies are studying different things</strong>.</p>
+<p>This produces clear asymmetry — but there is no publication bias. The pattern arises because <strong>small and large studies are studying different things</strong>. Often, we can not tell what causes bias, especially from a visual inspection of a funnel plot.</p>
 </section>
 <section id="scenario-6-a-realistic-ecological-meta-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="scenario-6-a-realistic-ecological-meta-analysis">Scenario 6: A realistic ecological meta-analysis</h2>
@@ -541,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>This looks highly structured and asymmetric — yet no publication bias has been introduced.</p>
+<p>This looks highly structured and asymmetric, yet no publication bias has been introduced.</p>
 </section>
 <section id="putting-it-together" class="level2">
 <h2 class="anchored" data-anchor-id="putting-it-together">Putting it together</h2>
@@ -606,7 +619,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>In many cases, the answer is not “a set of independent studies,” but a complex, hierarchical evidence base and the funnel plot is simply revealing that structure.</p>
 </section>
 <section id="a-better-way-to-explore-small-study-effects-in-ecology" class="level2">
-<h2 class="anchored" data-anchor-id="a-better-way-to-explore-small-study-effects-in-ecology">A better way to explore small-study effects in ecology</h2>
+<h2 class="anchored" data-anchor-id="a-better-way-to-explore-small-study-effects-in-ecology">A better way to explore small-study effects in ecology?</h2>
 <p>If ecologists want to explore whether effect sizes are associated with study precision, a more defensible approach is to use a <strong>multilevel meta-regression</strong> rather than relying on visual inspection of a raw funnel plot. This follows the general approach advocated by <a href="https://doi.org/10.1111/2041-210X.13724">Nakagawa et al.</a>, who recommend modelling heterogeneity and non-independence directly, and then using <strong>residual funnel plots</strong> as a supplement rather than a primary diagnostic.</p>
 <p>The idea is simple: if smaller or less precise studies tend to report systematically different effects, then effect size may be associated with sampling variance or standard error. In ecological meta-analysis, however, this association should be tested in a multilevel framework that reflects the dependency structure of the data.</p>
 <div class="cell">

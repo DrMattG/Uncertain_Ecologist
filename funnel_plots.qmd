@@ -9,7 +9,7 @@ filters: []
 lang: en-GB
 ---
 
-## Introduction 
+## Introduction
 
 Funnel plots are one of the most widely used visual tools in meta-analysis. They are typically presented as a simple diagnostic for small-study effects or publication bias: if the plot is symmetric, things are fine; if it is asymmetric, something is wrong. This interpretation is already fragile (see [this paper](https://doi.org/10.1016/j.jclinepi.2005.01.006)). In ecology, it is often **incorrect**.
 
@@ -17,7 +17,7 @@ Ecological meta-analyses rarely consist of independent, exchangeable study estim
 
 When these data are plotted in a funnel plot, the resulting shape often reflects this structure rather than any underlying bias. In this post, I use simple simulations to show how **funnel plot asymmetry can arise without any publication bias at all**, and why visual interpretation is particularly misleading in ecological contexts.
 
-## Setup 
+## Setup
 
 ```{r}
 #| message: false
@@ -32,7 +32,7 @@ set.seed(123)
 
 ## A helper function for funnel plots
 
-```{r}         
+```{r}
 
 plot_funnel <- function(dat, title = "") {
   
@@ -66,7 +66,7 @@ plot_funnel <- function(dat, title = "") {
 
 We begin with the world that funnel plots assume: one independent effect size per study, with normally distributed sampling error.
 
-```{r}         
+```{r}
 n <- 40  
 theta <- rnorm(n, 0, 0.5) 
 sei <- runif(n, 0.1, 0.5) 
@@ -82,7 +82,7 @@ This is the idealised funnel: roughly symmetric, with increasing spread as preci
 
 Now we introduce a simple selection mechanism: small, non-significant studies are less likely to be observed.
 
-```{r}         
+```{r}
 pvals <- 2 * pnorm(-abs(yi / sei))  
 keep <- !(sei > 0.3 & pvals > 0.05)  
 dat2 <- dat1[keep, ]  
@@ -98,7 +98,7 @@ We now move into a more realistic ecological setting.
 
 Each study contributes multiple effect sizes, sharing a common study-level effect.
 
-```{r}         
+```{r}
 n_study <- 40 
 effects_per_study <- sample(3:8, n_study, replace = TRUE)  
 dat3 <- map2_dfr(1:n_study, effects_per_study, function(j, k) {      u_j <- rnorm(1, 0, 0.5)  
@@ -109,7 +109,7 @@ p3 <- plot_funnel(dat3, "3. Hierarchical data (no bias)")
 p3
 ```
 
-Even without any publication bias, the funnel now shows clear structure: clustering, banding, and apparent asymmetry.
+The funnel no longer looks like a funnel. Instead of a smooth cloud, the points fall into structured clusters and bands (i.e. groups of effect sizes from the same study appearing close together, and horizontal stripes where multiple effects share the same standard error), despite the absence of any publication bias.
 
 This arises purely from **non-independence**.
 
@@ -117,7 +117,7 @@ This arises purely from **non-independence**.
 
 Now we simulate multiple effect sizes derived from the same underlying sample (e.g. shared controls or repeated measures).
 
-```{r}         
+```{r}
 dat4 <- map2_dfr(1:n_study, effects_per_study, function(j, k) {      u_j <- rnorm(1, 0, 0.5)   
 base_se <- runif(1, 0.1, 0.3)      
 yi <- rnorm(k, u_j, base_se)      
@@ -126,7 +126,7 @@ p4 <- plot_funnel(dat4, "4. Shared controls / repeated measures")
 p4
 ```
 
-The funnel now develops **bands and arcs**, which are often misinterpreted as evidence of bias but are in fact artefacts of shared variance structure.
+The funnel now develops **bands and arcs** (i.e. curved patterns of points that follow the funnel boundaries, often arising when groups of effect sizes share similar precision but differ systematically in their underlying effects), which are often misinterpreted as evidence of bias but are in fact artefacts of shared variance structure.
 
 ## Scenario 5: Precision confounded with ecology (no bias)
 
@@ -134,7 +134,7 @@ In many ecological datasets, study size is not random. Smaller studies may focus
 
 Here, we simulate a case where effect size is associated with study size.
 
-```{r}         
+```{r}
 n <- 80  
 sei <- runif(n, 0.1, 0.5)  
 theta <- 0.8 * (sei > 0.3) + rnorm(n, 0, 0.2)  
@@ -144,7 +144,7 @@ p5 <- plot_funnel(dat5, "5. Precision confounded with ecology")
 p5
 ```
 
-This produces clear asymmetry — but there is no publication bias. The pattern arises because **small and large studies are studying different things**.
+This produces clear asymmetry — but there is no publication bias. The pattern arises because **small and large studies are studying different things**. Often, we can not tell what causes bias, especially from a visual inspection of a funnel plot. 
 
 ## Scenario 6: A realistic ecological meta-analysis
 
@@ -158,8 +158,7 @@ Finally, we combine these features:
 
 -   confounding between study size and effect
 
-
-```{r}         
+```{r}
 dat6 <- map2_dfr(1:n_study, effects_per_study, function(j, k) {      sei_j <- runif(1, 0.1, 0.4)      
 u_j <- rnorm(1, ifelse(sei_j > 0.25, 0.6, 0), 0.4)      
 yi <- rnorm(k, u_j, sei_j)      
@@ -168,11 +167,11 @@ p6 <- plot_funnel(dat6, "6. Realistic ecological structure")
 p6
 ```
 
-This looks highly structured and asymmetric — yet no publication bias has been introduced.
+This looks highly structured and asymmetric, yet no publication bias has been introduced.
 
 ## Putting it together
 
-```{r}         
+```{r}
 (p1 | p2) / (p3 | p4) / (p5 | p6)
 ```
 
@@ -184,16 +183,15 @@ The funnel plot is not simply reflecting missing studies. It is reflecting the *
 
 In ecological meta-analyses, that structure often includes:
 
--    multiple non-independent effect sizes per study
+-   multiple non-independent effect sizes per study
 
--    shared controls or repeated measures
+-   shared controls or repeated measures
 
--    study-level clustering
+-   study-level clustering
 
--    strong heterogeneity
+-   strong heterogeneity
 
--    relationships between study design and precision
- 
+-   relationships between study design and precision
 
 Under these conditions, the assumptions underlying funnel plot interpretation are violated.
 
@@ -209,23 +207,21 @@ These simulations show that:
 
 -   visually striking funnels can be entirely artefactual
 
-
 In this context, visual interpretation is not just subjective, it is often **misleading**.
 
 ## What should we do instead?
 
 Rather than relying on visual inspection of funnel plots, analyses should:
 
--    explicitly account for hierarchical structure
+-   explicitly account for hierarchical structure
 
--    consider study-level aggregation as a sensitivity check
+-   consider study-level aggregation as a sensitivity check
 
--    use multilevel meta-analytic models
+-   use multilevel meta-analytic models
 
--    explore moderators that may be confounded with precision
+-   explore moderators that may be confounded with precision
 
--    interpret any small-study effect diagnostics with extreme caution
-
+-   interpret any small-study effect diagnostics with extreme caution
 
 ## Take-home message
 
@@ -235,15 +231,13 @@ Ecological meta-analyses do not live in that world.
 
 Before interpreting a funnel plot, we should first ask:
 
-
 > What structure do these points represent?
 
 In many cases, the answer is not “a set of independent studies,” but a complex, hierarchical evidence base and the funnel plot is simply revealing that structure.
 
+## A better way to explore small-study effects in ecology?
 
-## A better way to explore small-study effects in ecology
-
-If ecologists want to explore whether effect sizes are associated with study precision, a more defensible approach is to use a **multilevel meta-regression** rather than relying on visual inspection of a raw funnel plot. This follows the general approach advocated by [Nakagawa et al.](https://doi.org/10.1111/2041-210X.13724), who recommend modelling heterogeneity and non-independence directly, and then using **residual funnel plots** as a supplement rather than a primary diagnostic. 
+If ecologists want to explore whether effect sizes are associated with study precision, a more defensible approach is to use a **multilevel meta-regression** rather than relying on visual inspection of a raw funnel plot. This follows the general approach advocated by [Nakagawa et al.](https://doi.org/10.1111/2041-210X.13724), who recommend modelling heterogeneity and non-independence directly, and then using **residual funnel plots** as a supplement rather than a primary diagnostic.
 
 The idea is simple: if smaller or less precise studies tend to report systematically different effects, then effect size may be associated with sampling variance or standard error. In ecological meta-analysis, however, this association should be tested in a multilevel framework that reflects the dependency structure of the data.
 
@@ -421,6 +415,5 @@ ggplot(dat, aes(x = resid_pub, y = sei)) +
   ) +
   theme_minimal()
 ```
-
 
 This is not a magic solution. No publication-bias method is ideal in the kinds of hierarchical, heterogeneous datasets common in ecology, and [Nakagawa et al.](https://doi.org/10.1111/2041-210X.13724) are very clear on that point. A multilevel meta-regression plus a residual funnel plot is much closer to the structure of ecological evidence than a visually interpreted raw funnel plot.

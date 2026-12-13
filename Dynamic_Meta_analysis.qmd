@@ -15,17 +15,16 @@ lang: en-GB
 ::: callout-note
 ## TL;DR
 
-Dynamic meta-analysis makes evidence synthesis **interactive and transparent** — but at a cost.  
+Dynamic meta-analysis makes evidence synthesis **interactive and transparent** — but at a cost.
 
-Each new filter or subset is effectively a **new statistical test**, multiplying the chance of **false positives**.  
+Each new filter or subset is effectively a **new statistical test**, multiplying the chance of **false positives**.
 
-Used without safeguards, it can turn exploration into *data dredging*.  
-Used responsibly with **hierarchical models, transparent logging, and strong uncertainty framing** it becomes a powerful **exploratory decision-support tool**.  
+Used without safeguards, it can turn exploration into *data dredging*.\
+Used responsibly with **hierarchical models, transparent logging, and strong uncertainty framing** it becomes a powerful **exploratory decision-support tool**.
 
 **Transparency ≠ inference.**
 
 Dynamic meta-analysis should inform decisions, not replace pre-registered analyses.
-
 :::
 
 ## Introduction
@@ -79,19 +78,15 @@ We start by generating a fake meta-analytic dataset with:
 
 - and a true mean effect of zero (so any "effect" we detect is random noise).
 
-In a dynamic tool, users can filter these data by group for example, "show only beetles in Europe under habitat loss".
-Each filter combination corresponds to a new subset of studies and therefore a new meta-analysis.
+In a dynamic tool, users can filter these data by group for example, "show only beetles in Europe under habitat loss". Each filter combination corresponds to a new subset of studies and therefore a new meta-analysis.
 
 The code loops over all combinations of Taxon × Threat × Region, fits a random-effects model to each subset using `metafor::rma()`, and stores the p-value of the estimated overall effect.
 
-When we plot those p-values, we see a roughly uniform distribution — just what you expect if there is truly no signal.
-However, many p-values still fall below 0.05.
-That’s not evidence of an effect — it’s the statistical reality of multiple testing.
+When we plot those p-values, we see a roughly uniform distribution — just what you expect if there is truly no signal. However, many p-values still fall below 0.05. That’s not evidence of an effect — it’s the statistical reality of multiple testing.
 
 Even with perfect data and methods, exploring many subsets virtually guarantees that some will appear "significant" by chance.
 
 This is why uncorrected dynamic meta-analysis can so easily generate illusory patterns.
-
 
 ```{r}
 set.seed(234)
@@ -135,7 +130,6 @@ caption="Under the null (true effect = 0), many subsets appear 'significant'.")+
 
 ```
 
-
 The illusion of context sensitivity in Dynamic meta-analysis is often justified as context-sensitive evidence.
 
 That is a good goal — we do need contextually relevant syntheses.
@@ -144,9 +138,9 @@ However, the problem arises when users interpret dynamically generated results a
 
 A "significant" effect appearing only when you filter to a specific taxon–region–threat combination could mean:
 
--   a real ecological interaction,
+- a real ecological interaction,
 
--   or just a statistical artefact from dozens of filters tried.
+- or just a statistical artefact from dozens of filters tried.
 
 Without careful framing, it’s impossible to tell.
 
@@ -155,7 +149,7 @@ Without careful framing, it’s impossible to tell.
 It is worth distinguishing these.
 
 | Feature | **Dynamic meta-analysis** | **Living meta-analysis** |
-|----------------|----------------------------|----------------------------|
+|----|----|----|
 | What changes | Filters and subsets | Underlying data (new studies) |
 | Who changes it | The *user* | The *analyst/curator* |
 | Frequency | Potentially hundreds of times per session | Occasionally (as evidence accumulates) |
@@ -168,13 +162,13 @@ Living meta-analyses are at risk from repeated updates; Dynamic meta-analyses ar
 
 Ecological datasets are messy, heterogeneous, and context-dependent. That makes dynamic tools look very informative — but also means spurious patterns are common.
 
--   High heterogeneity: random subsets can look meaningfully different.
+- High heterogeneity: random subsets can look meaningfully different.
 
--   Small sample sizes: filtering can reduce studies per subset to very low numbers.
+- Small sample sizes: filtering can reduce studies per subset to very low numbers.
 
--   Multiple correlated outcomes: abundance, richness, diversity, etc.
+- Multiple correlated outcomes: abundance, richness, diversity, etc.
 
--   Strong user bias: stakeholders may (unintentionally) "filter until significant".
+- Strong user bias: stakeholders may (unintentionally) "filter until significant".
 
 ### Practical safeguards
 
@@ -183,7 +177,7 @@ Dynamic meta-analysis can still be used responsibly.
 Here are practical guard-rails:
 
 | Risk | Mitigation |
-|------|-------------|
+|----|----|
 | Inflated false positives | Emphasise effect sizes and confidence intervals, not *p*-values. |
 | Data dredging by users | Record all filters and model runs in a log. |
 | Small-N subsets | Display warnings ("Fewer than 10 studies – exploratory only"). |
@@ -215,13 +209,13 @@ By contrast, the per-subset approach used in dynamic apps provides no shrinkage 
 ::: callout-warning
 ### A hierarchy in name only
 
-Dynamic meta-analyses often use a "hierarchical" model,  
-but the hierarchy stops at the *study level*.  
-It corrects for non-independence *within* papers,  
-not for multiplicity *across* the hundreds of subsets that users can explore.  
+Dynamic meta-analyses often use a "hierarchical" model,\
+but the hierarchy stops at the *study level*.\
+It corrects for non-independence *within* papers,\
+not for multiplicity *across* the hundreds of subsets that users can explore.
 
-To control false positives, we need a **meta-hierarchical** model  
-that includes the moderators (taxon, threat, region) as part of the structure —  
+To control false positives, we need a **meta-hierarchical** model\
+that includes the moderators (taxon, threat, region) as part of the structure —\
 not as filters.
 :::
 
@@ -243,15 +237,15 @@ The danger of dynamic tools is not the maths, it is the interpretation.
 
 To communicate responsibly:
 
--   Avoid “significant” / “non-significant” language.
+- Avoid “significant” / “non-significant” language.
 
--   Display sample size and heterogeneity (I²) prominently.
+- Display sample size and heterogeneity (I²) prominently.
 
--   Use colour gradients for effect magnitude, not binary flags.
+- Use colour gradients for effect magnitude, not binary flags.
 
--   Provide confidence or credible intervals visually.
+- Provide confidence or credible intervals visually.
 
--   **Explain that changing filters changes the question, not just the answer.**
+- **Explain that changing filters changes the question, not just the answer.**
 
 ## Final thoughts
 
@@ -263,10 +257,10 @@ Used carefully, it can empower context-sensitive decision-making. Used naively, 
 
 The solution is not to abandon dynamic tools, but to design them responsibly:
 
--   build in warnings, logs, and shrinkage,
+- build in warnings, logs, and shrinkage,
 
--   frame results as exploratory,
+- frame results as exploratory,
 
--   and keep the philosophy of meta-analysis combining evidence, not slicing it thin at the centre.
+- and keep the philosophy of meta-analysis combining evidence, not slicing it thin at the centre.
 
 Dynamic meta-analysis can democratise evidence synthesis — but only if we democratise statistical literacy alongside it.
